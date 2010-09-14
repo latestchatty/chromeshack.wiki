@@ -2,14 +2,20 @@ h1. Writing new scripts
 
 Create a new javascript file in the scripts directory and add to the manifest.js.  This script will run the @ExampleScript.install@ function for every post that is displayed (including as new sub-posts are loaded):
 
-bc. ExampleScript =
+bc. settingsLoadedEvent.addHandler(function()
 {
-    install: function(item, id)
+    if (getSetting("enabled_script") == "example_script")
     {
-        console.log("processing: " + id);
+        ExampleScript =
+        {
+            install: function(item, id)
+            {
+                console.log("processing: " + id);
+            }
+        }
+        processPostEvent.addHandler(ExampleScript.install);
     }
 }
-processPostEvent.addHandler(ExampleScript.install);
 
 To write a script that only runs once when the page loads remove the parameters in the install function and replace the last line with:
 @ExampleScript.install();@
