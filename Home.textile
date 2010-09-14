@@ -22,11 +22,13 @@ To write a script that only runs once when the page loads remove the parameters 
 
 h2. Events
 
-Currently the two events which get fired are:
+Currently the three events which get fired are:
 
 @processPostEvent@ - called with three arguments: @item@, @id@, and @is_root_post@, which is run once for each post that is displayed.
 
 @processPostBoxEvent@ - called with one argument: @element@, which is run each time the post box is opened.
+
+@settingsLoadedEvent@ - called with zero arguments, after the settings are loaded from localStorage.
 
 h2. Notes
 
