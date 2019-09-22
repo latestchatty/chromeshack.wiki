@@ -87,13 +87,15 @@ The currently exposed list of events and their arguments when raised are as foll
 
 `fullPostsCompletedEvent` - passes no arguments, so make sure to target DOM elements with `document.querySelector` or other similar methods. This is raised each time the full Chatty page or a Chatty thread link is opened.
 
-`processRefreshIntentEvent` - passes three arguments: `lastPostId`, `lastRootId`, `is_root`, and `from_reply`. This event is raised when a refresh button is clicked on a root thread or post.
+`processRefreshIntentEvent` - passes four arguments: `lastPostId`, `lastRootId`, `is_root`, and `from_reply`. This event is raised when a refresh button is clicked on a root thread or post.
 
-`processEmptyTagsLoadedEvent` - passes three arguments: `postElement`, `rootElement`, `postHasTags`, and `rootHasTags`. This event is raised when a post is opened that contains empty nuLOL tag data.
+`processEmptyTagsLoadedEvent` - passes four arguments: `postElement`, `rootElement`, `postHasTags`, and `rootHasTags`. This event is raised when a post is opened that contains empty nuLOL tag data.
 
-`processTagDataLoadedEvent` - passes three arguments: `postElement`, `rootElement`, `postHasTags`, and `rootHasTags`. This event is raised when a post is opened that contains updated nuLOL tag data.
+`processTagDataLoadedEvent` - passes four arguments: `postElement`, `rootElement`, `postHasTags`, and `rootHasTags`. This event is raised when a post is opened that contains updated nuLOL tag data.
 
-`processReplyEvent` - passes one argument: `parentId`. This event is raised when a reply has been submitted (NOTE: as of right now, nuLOL tag data is not updated automatically upon submitting a reply; Chrome Shack uses a workaround instead, see `processTagDataLoadedEvent` above).
+`processPostRefreshEvent` - passes four arguments: `postElement`, `rootElement`, `postHasTags`, and `rootHasTags`. This event is raised after a post has completely finished refreshing (including tag data, empty or not).
+
+`processReplyEvent` - passes one argument: `parentId`. This event is raised when a reply has been submitted (NOTE: as of right now, nuLOL tag data is not updated automatically upon submitting a reply; Chrome Shack uses a workaround instead, see `processPostRefreshEvent` above).
 
 
 ## Notes
