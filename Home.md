@@ -70,8 +70,10 @@ A Sub-Option can be defined like so (extending the above Option example):
 You would then retrieve whether or not the Option is enabled with:
 
 ```
-getEnabled("new_option").then(response => {
+getEnabled("new_option").then(async (response) => {
     // response is truthy if the option is found/enabled or falsey otherwise
+    let suboptionEnabled = await getEnabledSuboption("new_suboption");
+    // subOptionEnabled is truthy if the option is found/enabled or falsey otherwise
 });
 ```
 
