@@ -1,6 +1,6 @@
 # Writing new scripts
 
-Create a new javascript file in the scripts directory and add to the manifest.js. The script below assumes
+Create a new javascript file in the scripts directory and add to the `manifest.json` under `"content_scripts": [...]`. The script below assumes a common use-case that this is a script with an option and a sub-option (in Options panel).
 
 ```
 const ExampleScript = {
