@@ -77,9 +77,6 @@ getEnabled("new_option").then(async (response) => {
 });
 ```
 
-As for Sub-Options, they are similar to the above except you would use `getEnabledSuboption()` instead.
-
-
 ## Events
 
 The currently exposed list of events and their arguments when raised are as follows (live DOM refs are used when possible):
