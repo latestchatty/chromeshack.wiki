@@ -22,6 +22,10 @@ addDeferredHandler(getEnabled("example_script_option"), (response) => {
 
 To write a script that only runs once when the page loads replace the `processPostEvent.addHandler()` call with: `fullPostsCompletedEvent.addHandler(ExampleScript.install);` and don't forget to target DOM nodes with `document.querySelector()` or `document.querySelectorAll()`.
 
+### Special considerations when building scripts
+
+When you would typically use `fetch()` or `XMLHttpRequest()` you -must- use Chrome Shack's wrapper `fetchSafe()` due to Mozilla's constraints on data sanitization when parsing or injecting external data sources into the DOM. Mozilla's AMO policies can be found [here](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/AMO/Policy/Reviews).
+
 ## Extension Storage (Options and Sub-Options)
 
 Chrome Shack currently uses the WebExtensions storage facility which allows for pushing/retrieving javascript primitives into sandboxed browser storage. There are methods in `settings.js` that provide shortcuts for managing these settings primitives, for example:
