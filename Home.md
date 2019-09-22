@@ -20,7 +20,7 @@ addDeferredHandler(getEnabled("example_script_option"), (response) => {
 });
 ```
 
-To write a script that only runs once when the page loads remove the parameters in the install function and replace the `addDeferredHandler` call with: `fullPostsCompletedEvent.addHandler(ExampleScript.install);`
+To write a script that only runs once when the page loads replace the `processPostEvent.addHandler()` call with: `fullPostsCompletedEvent.addHandler(ExampleScript.install);` and don't forget to target DOM nodes with `document.querySelector()` or `document.querySelectorAll()`.
 
 ## Extension Storage (Options and Sub-Options)
 
